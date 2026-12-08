@@ -5,3 +5,6 @@ Version: 0.0.1
 Encoding: UTF-8
 URL: https://github.com/mikk131d/AdvancedR3
 BugReports: https://github.com/mikk131d/AdvancedR3/issues
+Imports: 
+    fs,
+    here
