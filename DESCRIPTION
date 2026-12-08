@@ -8,6 +8,7 @@ BugReports: https://github.com/mikk131d/AdvancedR3/issues
 Imports: 
     fs,
     here,
+    tarchetypes,
     targets
 Suggests: 
     styler,

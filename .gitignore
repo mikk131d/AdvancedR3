@@ -10,3 +10,7 @@
 *.html
 *_files
 _targets/meta/meta
+
+/.quarto/
+**/*.quarto_ipynb
+_targets.yaml
