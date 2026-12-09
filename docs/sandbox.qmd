@@ -21,3 +21,14 @@ cv_risk <- tar_read(cv_risk)
 ```{r}
 create_table_descriptive_statistics(data = cv_risk)
 ```
+
+## Plot of counts
+
+```{r}
+cv_risk |>
+  select(where(is.logical)) |>
+  pivot_longer(everything()) |>
+  ggplot(aes(x = value)) +
+  geom_bar() +
+  facet_wrap(vars(name))
+```
