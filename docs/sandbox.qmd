@@ -19,7 +19,11 @@ cv_risk <- tar_read(cv_risk)
 ## Making a table
 
 ```{r}
-create_table_descriptive_statistics(data = cv_risk)
+cv_risk |>
+  dplyr::select(dplyr::where(is.numeric)) |>
+  tidyr::pivot_longer(dplyr::everything()) |>
+  dplyr::group_by(name) |>
+  dplyr::summarise(dplyr::across(value, list(mean = mean, sd = sd)))
 ```
 
 ## Plot of counts
