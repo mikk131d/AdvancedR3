@@ -36,3 +36,18 @@ cv_risk |>
   geom_bar() +
   facet_wrap(vars(name))
 ```
+
+## Building up one model
+
+```{r}
+model <- outcome_death ~ score2_10y
+
+data <- cv_risk
+subsetted_data <- data |>
+  select(all.vars(model))
+
+transformed_data <- subsetted_data |>
+  mutate(
+    across(where(is.numeric), \(x) as.vector(scale(x)))
+  )
+```

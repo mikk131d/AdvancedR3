@@ -1,5 +1,4 @@
 
-# Table function
 #' Table 1
 #'
 #' @param data
