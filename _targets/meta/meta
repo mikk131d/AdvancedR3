@@ -3,4 +3,6 @@ data|stem|d22c056f0b535e39|87f5902ed953433b|2c530c1562a7fbd1|33550471||t20795.53
 model|stem|96efbe88acadea2a|693e4c90d947b5eb|28a8338ff8735bac|808688450||t20795.5381279973s|s108b|108|rds|local|vector|||0.05||
 data_file|stem|81c48b66a2c359af|60a2c80039c2d770|2c530c1562a7fbd1|-679625259|data/cv-risk.csv|t20781.4074950328s|s55348b|55348|file|local|vector|||0.02||
 cv_risk|stem|56099fc44aff91a6|7c422b644919eedf|6f4ac9583042cd7c|1068222765||t20795.5469608535s|s15501b|15501|rds|local|vector|||0.5||
-report|stem|7e822d852b593d2b|f78d92d13b7ee80f|2c530c1562a7fbd1|787668912|docs/report.html*docs/report.qmd|t20795.5562293179s|s20022b|20022|file|local|vector|||9.31||
+create_table_descriptive_statistics|function|47b0eef006ed4e9a
+table_descriptive_stats|stem|a96dc3e5e5ac8d1f|0c1c92ad4ccbb33e|0caa66dfb9f91cc0|1291134815||t20796.3623035146s|s440b|440|rds|local|vector|||0.18||
+report|stem|8993af4da6f3a027|6575ad714a343341|88f8a483de1b0bd8|787668912|docs/report.html*docs/report.qmd|t20796.3624187013s|s22898b|22898|file|local|vector|||9.69||
