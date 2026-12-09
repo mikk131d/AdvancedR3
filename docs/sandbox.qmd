@@ -65,3 +65,18 @@ fitted_model |>
   broom::tidy(exponentiate = TRUE) |>
   mutate(model = deparse(model, width.cutoff = 200), .before = everything())
 ```
+
+## Building up multiple models
+
+```{r}
+data = tar_read(cv_risk)
+fit_all_models = function(data) {
+list(
+  outcome_death ~ score2_10y,
+  outcome_death ~ ascvd_pce_10y
+) |>
+  purrr::map(function(model) fit_model(data, model = model)) |>
+  purrr::list_rbind()
+}
+```
+

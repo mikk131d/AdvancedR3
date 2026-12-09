@@ -1,16 +1,14 @@
-
 #' Table 1
 #'
 #' @param data
 #'
 #' @returns A dataframe/tibble
-create_table_descriptive_statistics = function(data) {
+create_table_descriptive_statistics <- function(data) {
   data |>
     dplyr::select(dplyr::where(is.numeric)) |>
     tidyr::pivot_longer(dplyr::everything()) |>
     dplyr::group_by(name) |>
     dplyr::summarise(dplyr::across(value, list(mean = mean, sd = sd)))
-
 }
 
 #' Plot counts
@@ -18,7 +16,7 @@ create_table_descriptive_statistics = function(data) {
 #' @param data
 #'
 #' @returns A plot object
-create_plot_counts = function(data) {
+create_plot_counts <- function(data) {
   data |>
     dplyr::select(dplyr::where(is.logical)) |>
     tidyr::pivot_longer(dplyr::everything()) |>
@@ -33,7 +31,7 @@ create_plot_counts = function(data) {
 #' @param data
 #'
 #' @returns Odds ratio and intercept of LR model
-fit_model = function(data, model) {
+fit_model <- function(data, model) {
   subsetted_data <- data |>
     dplyr::select(all.vars(model))
 
@@ -51,4 +49,19 @@ fit_model = function(data, model) {
   fitted_model |>
     broom::tidy(exponentiate = TRUE) |>
     dplyr::mutate(model = deparse(model, width.cutoff = 200), .before = everything())
+}
+
+
+#' Fit all models to a given data frame
+#'
+#' @param data the data frame to fit the models to
+#'
+#' @returns a dataframe with results from all models
+fit_all_models <- function(data) {
+  list(
+    outcome_death ~ score2_10y,
+    outcome_death ~ ascvd_pce_10y
+  ) |>
+    purrr::map(function(model) fit_model(data, model = model)) |>
+    purrr::list_rbind()
 }
