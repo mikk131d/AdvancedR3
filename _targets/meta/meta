@@ -10,5 +10,7 @@ round_numeric_columns|function|5f94b88802db6595
 create_plot_counts|function|de2e5452cc1d858d
 create_table_descriptive_statistics|function|47b0eef006ed4e9a
 fit_model|function|a49cfab297bc6e89
+create_plot_model_results|function|9fad7c064d128654
 fit_all_models|function|03b4bfd20ba96c93
-report|stem|6223f8d53206691e|2916c01c6ae2782e|054db4d6753c0dfe|787668912|docs/report.html*docs/report.qmd|t20797.4275175239s|s40329b|40329|file|local|vector|||10.37||
+plot_model_results|stem|4fd21e604c91b261|96cd43e688d135de|6cb85cfcb00faa65|384392714||t20797.4579923861s|s129410b|129410|rds|local|vector|||0.86||
+report|stem|d7bc6164e8782252|44efc2fa35702f54|804209bc490d7baf|787668912|docs/report.html*docs/report.qmd|t20797.4581305216s|s41148b|41148|file|local|vector|||11.92||
