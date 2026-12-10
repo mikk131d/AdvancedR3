@@ -7,7 +7,6 @@ editor_options:
 ---
 
 ## Header 1
-
 ```{r}
 #| label: setup
 #| include: false
@@ -19,7 +18,6 @@ cv_risk <- tar_read(cv_risk)
 ```
 
 ## Making a table
-
 ```{r}
 cv_risk |>
   dplyr::select(dplyr::where(is.numeric)) |>
@@ -29,7 +27,6 @@ cv_risk |>
 ```
 
 ## Plot of counts
-
 ```{r}
 cv_risk |>
   select(where(is.logical)) |>
@@ -40,7 +37,6 @@ cv_risk |>
 ```
 
 ## Building up one model
-
 ```{r}
 model <- outcome_death ~ score2_10y
 
@@ -67,7 +63,6 @@ fitted_model |>
 ```
 
 ## Building up multiple models
-
 ```{r}
 data = tar_read(cv_risk)
 fit_all_models = function(data) {
@@ -78,5 +73,15 @@ list(
   purrr::map(function(model) fit_model(data, model = model)) |>
   purrr::list_rbind()
 }
+```
+
+## Extracting info from the formula
+```{r}
+tar_read(model_results) |>
+  mutate(
+    outcome = word(model, 1),
+    predictor = word(model, 3),
+    .before = everything()
+  )
 ```
 
